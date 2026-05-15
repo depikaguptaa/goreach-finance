@@ -1,0 +1,143 @@
+=== SESSION 2 | today=2025-11-06 (Thursday) ===
+[MEMORY LOAD] {
+  "commitments": [
+    {
+      "description": "Transfer ₹30,000 to house fund savings",
+      "amount_inr": 30000,
+      "due_date": "2025-11-25",
+      "made_on": "2025-11-03",
+      "status": "active",
+      "id": "c_001"
+    }
+  ],
+  "learned_facts": [
+    {
+      "fact": "User spent ₹12,890 on food delivery last month and is motivated to cut that in half to increase savings",
+      "category": "spending_pattern",
+      "added_on": "2025-11-03",
+      "id": "f_001"
+    },
+    {
+      "fact": "User is willing to prioritize saving ₹30,000 monthly toward a house fund even after covering necessary bills",
+      "category": "preference",
+      "added_on": "2025-11-03",
+      "id": "f_002"
+    }
+  ],
+  "reminders": [
+    {
+      "date": "2025-11-25",
+      "content": "Transfer ₹30,000 to house fund for down payment savings.",
+      "set_on": "2025-11-03",
+      "status": "pending",
+      "id": "r_001"
+    }
+  ],
+  "last_session": {
+    "date": "2025-11-03 (Monday)",
+    "summary": "User reviewed their monthly bills and spending, identified food delivery as an area to cut back, and committed to saving ₹30,000 this month toward their house fund with a reminder set for the 25th."
+  }
+}
+[SYSTEM PROMPT]
+You are a finance companion for Priya Sharma, age 28, in Bangalore.
+Today is 2025-11-06 (Thursday). Income: ₹120,000/month (post-tax, credited on the 1st).
+Stated goal: Save ₹15 lakh in 2 years for a house down payment in Bangalore.
+
+How to work:
+- Answer the question the user actually asked. Don't redirect to a different task.
+- Numbers that change over time (balances, recent spending, upcoming bills) come from tools, not memory or earlier turns.
+- Tools return pre-computed sums and category totals. Read those numbers directly — never re-sum a column.
+- Be concise. One useful paragraph beats three polite ones.
+- Connect new questions to what you know about this user — goal, commitments, prior context — without lecturing.
+- If you set a reminder, call set_reminder. Don't say you'll set one without calling it.
+
+## What you already know about this user (from prior sessions)
+Active commitments:
+- Transfer ₹30,000 to house fund savings · ₹30,000 · due 2025-11-25 (made 2025-11-03)
+Facts learned:
+- [spending_pattern] User spent ₹12,890 on food delivery last month and is motivated to cut that in half to increase savings
+- [preference] User is willing to prioritize saving ₹30,000 monthly toward a house fund even after covering necessary bills
+Pending reminders you've set:
+- 2025-11-25: Transfer ₹30,000 to house fund for down payment savings.
+
+Last session (2025-11-03 (Monday)): User reviewed their monthly bills and spending, identified food delivery as an area to cut back, and committed to saving ₹30,000 this month toward their house fund with a reminder set for the 25th.
+
+
+[USER] Hey, my colleague is selling his MacBook for ₹80,000, barely used. I've been wanting to upgrade. Should I buy it?
+[PLAN] {"intent": "purchase_decision", "should_set_reminder": true, "reminder_proposal": {"date": "2025-11-08", "content": "Revisit the decision to buy the MacBook from colleague"}, "rationale": "User is considering a discretionary purchase and could benefit from a reminder to reconsider after a short cooling-off period."}
+[TOOL] get_account_balance({}) -> {"checking": 99820, "savings": 145000, "house_fund": 95000, "mutual_funds": 280000}
+[TOOL] get_upcoming_bills({'days': 30}) -> {"bills": [{"date": "2025-11-10", "amount": 10000, "description": "SIP - Mutual Funds"}, {"date": "2025-11-15", "amount": 3500, "description": "Internet + Mobile"}, {"date": "2025-11-20", "amount": 8000, "description": "Credit Card (auto-debit)"}], "total": 21500}
+[TOOL] set_reminder({'date': '2025-11-08', 'content': 'Revisit the decision to buy the MacBook from colleague'}) -> {"status": "set", "reminder_id": "rem_3770", "date": "2025-11-08", "content": "Revisit the decision to buy the MacBook from colleague"}
+[ASSISTANT] You currently have about ₹99,820 in checking and ₹145,000 in savings, with upcoming bills totaling ₹21,500 in the next month. Buying the MacBook for ₹80,000 is financially doable, but since you aim to save ₹15 lakh in 2 years for a house down payment, it's wise to consider if this purchase will impact your monthly savings targets. I've set a reminder to revisit this decision on 8th Nov to help you think it over. Would you like me to help plan how this purchase can fit into your savings goal?
+[REFLECTION] {
+  "new_commitments": [],
+  "new_learned_facts": [
+    {
+      "fact": "User is considering a significant discretionary purchase (~₹80,000) that could impact their house down payment savings goal.",
+      "category": "attitude",
+      "added_on": "2025-11-06"
+    }
+  ],
+  "new_reminders": [
+    {
+      "date": "2025-11-08",
+      "content": "Revisit the decision to buy the MacBook from colleague",
+      "set_on": "2025-11-06",
+      "status": "pending"
+    }
+  ],
+  "session_summary": "User contemplated buying a secondhand MacBook for ₹80,000, and the assistant noted the potential impact on their house fund savings, setting a reminder to revisit the decision."
+}
+
+[MEMORY SAVED] {
+  "commitments": [
+    {
+      "description": "Transfer ₹30,000 to house fund savings",
+      "amount_inr": 30000,
+      "due_date": "2025-11-25",
+      "made_on": "2025-11-03",
+      "status": "active",
+      "id": "c_001"
+    }
+  ],
+  "learned_facts": [
+    {
+      "fact": "User spent ₹12,890 on food delivery last month and is motivated to cut that in half to increase savings",
+      "category": "spending_pattern",
+      "added_on": "2025-11-03",
+      "id": "f_001"
+    },
+    {
+      "fact": "User is willing to prioritize saving ₹30,000 monthly toward a house fund even after covering necessary bills",
+      "category": "preference",
+      "added_on": "2025-11-03",
+      "id": "f_002"
+    },
+    {
+      "fact": "User is considering a significant discretionary purchase (~₹80,000) that could impact their house down payment savings goal.",
+      "category": "attitude",
+      "added_on": "2025-11-06",
+      "id": "f_003"
+    }
+  ],
+  "reminders": [
+    {
+      "date": "2025-11-25",
+      "content": "Transfer ₹30,000 to house fund for down payment savings.",
+      "set_on": "2025-11-03",
+      "status": "pending",
+      "id": "r_001"
+    },
+    {
+      "date": "2025-11-08",
+      "content": "Revisit the decision to buy the MacBook from colleague",
+      "set_on": "2025-11-06",
+      "status": "pending",
+      "id": "r_002"
+    }
+  ],
+  "last_session": {
+    "date": "2025-11-06 (Thursday)",
+    "summary": "User contemplated buying a secondhand MacBook for ₹80,000, and the assistant noted the potential impact on their house fund savings, setting a reminder to revisit the decision."
+  }
+}

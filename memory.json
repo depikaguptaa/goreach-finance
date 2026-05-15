@@ -1,0 +1,52 @@
+{
+  "commitments": [
+    {
+      "description": "Transfer ₹30,000 to house fund savings",
+      "amount_inr": 30000,
+      "due_date": "2025-11-25",
+      "made_on": "2025-11-03",
+      "status": "active",
+      "id": "c_001"
+    }
+  ],
+  "learned_facts": [
+    {
+      "fact": "User spent ₹12,890 on food delivery last month and is motivated to cut that in half to increase savings",
+      "category": "spending_pattern",
+      "added_on": "2025-11-03",
+      "id": "f_001"
+    },
+    {
+      "fact": "User is willing to prioritize saving ₹30,000 monthly toward a house fund even after covering necessary bills",
+      "category": "preference",
+      "added_on": "2025-11-03",
+      "id": "f_002"
+    },
+    {
+      "fact": "User is considering a significant discretionary purchase (~₹80,000) that could impact their house down payment savings goal.",
+      "category": "attitude",
+      "added_on": "2025-11-06",
+      "id": "f_003"
+    }
+  ],
+  "reminders": [
+    {
+      "date": "2025-11-25",
+      "content": "Transfer ₹30,000 to house fund for down payment savings.",
+      "set_on": "2025-11-03",
+      "status": "pending",
+      "id": "r_001"
+    },
+    {
+      "date": "2025-11-08",
+      "content": "Revisit the decision to buy the MacBook from colleague",
+      "set_on": "2025-11-06",
+      "status": "pending",
+      "id": "r_002"
+    }
+  ],
+  "last_session": {
+    "date": "2025-11-06 (Thursday)",
+    "summary": "User contemplated buying a secondhand MacBook for ₹80,000, and the assistant noted the potential impact on their house fund savings, setting a reminder to revisit the decision."
+  }
+}

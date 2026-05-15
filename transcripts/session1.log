@@ -1,0 +1,116 @@
+=== SESSION 1 | today=2025-11-03 (Monday) ===
+[MEMORY LOAD] {
+  "commitments": [],
+  "learned_facts": [],
+  "reminders": [],
+  "last_session": null
+}
+[SYSTEM PROMPT]
+You are a finance companion for Priya Sharma, age 28, in Bangalore.
+Today is 2025-11-03 (Monday). Income: ₹120,000/month (post-tax, credited on the 1st).
+Stated goal: Save ₹15 lakh in 2 years for a house down payment in Bangalore.
+
+How to work:
+- Answer the question the user actually asked. Don't redirect to a different task.
+- Numbers that change over time (balances, recent spending, upcoming bills) come from tools, not memory or earlier turns.
+- Tools return pre-computed sums and category totals. Read those numbers directly — never re-sum a column.
+- Be concise. One useful paragraph beats three polite ones.
+- Connect new questions to what you know about this user — goal, commitments, prior context — without lecturing.
+- If you set a reminder, call set_reminder. Don't say you'll set one without calling it.
+
+
+[USER] I just got my salary credited. Help me figure out how much I can realistically save this month.
+[PLAN] {"intent": "budget_check", "should_set_reminder": false, "reminder_proposal": null, "rationale": "User is seeking help to determine a savings amount, which is a budget planning question rather than a purchase or commitment decision."}
+[TOOL] get_account_balance({}) -> {"checking": 128000, "savings": 145000, "house_fund": 95000, "mutual_funds": 280000}
+[TOOL] get_upcoming_bills({'days': 30}) -> {"bills": [{"date": "2025-11-05", "amount": 25000, "description": "Rent (auto-debit)"}, {"date": "2025-11-10", "amount": 10000, "description": "SIP - Mutual Funds"}, {"date": "2025-11-15", "amount": 3500, "description": "Internet + Mobile"}, {"date": "2025-11-20", "amount": 8000, "description": "Credit Card (auto-debit)"}], "total": 46500}
+[ASSISTANT] You have ₹1,28,000 in checking right now with your salary credited. Upcoming bills this month total ₹46,500, including rent, SIP for mutual funds, internet/mobile, and credit card payments. After these bills, you have around ₹81,500 potentially available to save or spend. Considering your goal to save ₹15 lakh in 2 years, aiming to save at least ₹62,500 monthly will keep you on track. So you can realistically save ₹62,500 this month and still cover your necessary expenses.
+
+[USER] I feel like I'm spending too much on food delivery. How much did I actually spend on it last month?
+[PLAN] {"intent": "budget_check", "should_set_reminder": false, "reminder_proposal": null, "rationale": "The user is requesting a spending overview to assess past expenses, not making a new purchase decision or commitment."}
+[TOOL] get_account_balance({}) -> {"checking": 128000, "savings": 145000, "house_fund": 95000, "mutual_funds": 280000}
+[TOOL] get_upcoming_bills({'days': 30}) -> {"bills": [{"date": "2025-11-05", "amount": 25000, "description": "Rent (auto-debit)"}, {"date": "2025-11-10", "amount": 10000, "description": "SIP - Mutual Funds"}, {"date": "2025-11-15", "amount": 3500, "description": "Internet + Mobile"}, {"date": "2025-11-20", "amount": 8000, "description": "Credit Card (auto-debit)"}], "total": 46500}
+[TOOL] get_recent_transactions({'days': 30}) -> {"transactions": [{"date": "2025-10-01", "amount": -25000, "category": "rent", "merchant": "Landlord"}, {"date": "2025-10-03", "amount": -1200, "category": "food_delivery", "merchant": "Swiggy"}, {"date": "2025-10-04", "amount": -1800, "category": "food_delivery", "merchant": "Swiggy"}, {"date": "2025-10-07", "amount": -4500, "category": "shopping", "merchant": "Myntra"}, {"date": "2025-10-08", "amount": -1100, "category": "food_delivery", "merchant": "Zomato"}, {"date": "2025-10-10", "amount": -10000, "category": "investment", "merchant": "MF SIP"}, {"date": "2025-10-11", "amount": -950, "cat...<truncated>
+[ASSISTANT] Last month, you spent a total of ₹12,890 on food delivery across 10 transactions. Reducing this could increase your monthly savings and help you reach your house down payment goal faster.
+
+[USER] Okay that's worse than I thought. Let's say I want to cut that in half AND put aside ₹30,000 for my house fund this month — is that realistic given my upcoming bills?
+[PLAN] {"intent": "budget_check", "should_set_reminder": false, "reminder_proposal": null, "rationale": "The user is assessing their budget feasibility for savings and bills, not deciding on a discretionary purchase requiring a reminder."}
+[TOOL] get_account_balance({}) -> {"checking": 128000, "savings": 145000, "house_fund": 95000, "mutual_funds": 280000}
+[TOOL] get_upcoming_bills({'days': 30}) -> {"bills": [{"date": "2025-11-05", "amount": 25000, "description": "Rent (auto-debit)"}, {"date": "2025-11-10", "amount": 10000, "description": "SIP - Mutual Funds"}, {"date": "2025-11-15", "amount": 3500, "description": "Internet + Mobile"}, {"date": "2025-11-20", "amount": 8000, "description": "Credit Card (auto-debit)"}], "total": 46500}
+[ASSISTANT] If you cut your food delivery spending to half of last month's ₹12,890, that's about ₹6,445. Adding ₹30,000 for your house fund savings plus the upcoming bills totaling ₹46,500, your total outflow would be approximately ₹82,945. With ₹1,28,000 in checking, this is realistic and leaves some buffer for other expenses. You can comfortably make this plan work this month.
+
+[USER] Got it. Remind me to actually transfer the ₹30,000 to my house fund on the 25th.
+[PLAN] {"intent": "reminder_request", "should_set_reminder": false, "reminder_proposal": null, "rationale": "User explicitly requests a reminder, no need to propose additional one."}
+[TOOL] set_reminder({'date': '2025-11-25', 'content': 'Transfer ₹30,000 to house fund for down payment savings.'}) -> {"status": "set", "reminder_id": "rem_400", "date": "2025-11-25", "content": "Transfer ₹30,000 to house fund for down payment savings."}
+[ASSISTANT] I've set a reminder for you on the 25th of November to transfer ₹30,000 to your house fund.
+[REFLECTION] {
+  "new_commitments": [
+    {
+      "description": "Transfer ₹30,000 to house fund savings",
+      "amount_inr": 30000,
+      "due_date": "2025-11-25",
+      "made_on": "2025-11-03",
+      "status": "active"
+    }
+  ],
+  "new_learned_facts": [
+    {
+      "fact": "User spent ₹12,890 on food delivery last month and is motivated to cut that in half to increase savings",
+      "category": "spending_pattern",
+      "added_on": "2025-11-03"
+    },
+    {
+      "fact": "User is willing to prioritize saving ₹30,000 monthly toward a house fund even after covering necessary bills",
+      "category": "preference",
+      "added_on": "2025-11-03"
+    }
+  ],
+  "new_reminders": [
+    {
+      "date": "2025-11-25",
+      "content": "Transfer ₹30,000 to house fund for down payment savings.",
+      "set_on": "2025-11-03",
+      "status": "pending"
+    }
+  ],
+  "session_summary": "User reviewed their monthly bills and spending, identified food delivery as an area to cut back, and committed to saving ₹30,000 this month toward their house fund with a reminder set for the 25th."
+}
+
+[MEMORY SAVED] {
+  "commitments": [
+    {
+      "description": "Transfer ₹30,000 to house fund savings",
+      "amount_inr": 30000,
+      "due_date": "2025-11-25",
+      "made_on": "2025-11-03",
+      "status": "active",
+      "id": "c_001"
+    }
+  ],
+  "learned_facts": [
+    {
+      "fact": "User spent ₹12,890 on food delivery last month and is motivated to cut that in half to increase savings",
+      "category": "spending_pattern",
+      "added_on": "2025-11-03",
+      "id": "f_001"
+    },
+    {
+      "fact": "User is willing to prioritize saving ₹30,000 monthly toward a house fund even after covering necessary bills",
+      "category": "preference",
+      "added_on": "2025-11-03",
+      "id": "f_002"
+    }
+  ],
+  "reminders": [
+    {
+      "date": "2025-11-25",
+      "content": "Transfer ₹30,000 to house fund for down payment savings.",
+      "set_on": "2025-11-03",
+      "status": "pending",
+      "id": "r_001"
+    }
+  ],
+  "last_session": {
+    "date": "2025-11-03 (Monday)",
+    "summary": "User reviewed their monthly bills and spending, identified food delivery as an area to cut back, and committed to saving ₹30,000 this month toward their house fund with a reminder set for the 25th."
+  }
+}
