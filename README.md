@@ -1,105 +1,96 @@
-# AI Engineer Assignment
+# Solution
 
-## Context
-
-We're hiring an engineer to help build an AI finance companion — a chat-first agent that understands a user's finances, remembers them across sessions, and proactively helps them make better money decisions.
-
-This assignment is a thin slice of that. You'll build an agent that holds two conversations with the same user, three days apart, and demonstrates it actually learned something from the first conversation.
-
-Scope is intentionally tight. We expect a strong submission to take a focused weekend.
-
----
-
-## What you build
-
-- The agent loop
-- The memory layer (must persist to disk between sessions — file, SQLite, whatever)
-- The prompts
-- Anything else needed to make the two sessions work
-
-## What we provide (in this folder)
-
-- `tools.py` — four tool function stubs with built-in fake data. You call them, you don't implement them.
-- `sessions.md` — the exact user messages for both sessions, so submissions are comparable.
-- A user profile, in this README below.
-
----
-
-## The scenario
-
-**Session 1 (Monday, Nov 3).** The user has just received their monthly salary and wants help planning savings. There are four user turns. Your agent responds to each. The user commits to a savings plan and asks for a reminder.
-
-**Session 2 (Thursday, Nov 6, three days later).** The user comes back with a one-line opener about wanting to make a purchase. Your agent should — without being told to — demonstrate four things:
-
-1. It remembers the savings plan from Monday (**memory**).
-2. It connects the new question to that plan on its own (**judgment**).
-3. It uses tools to check things that may have changed since Monday — balance, upcoming bills — rather than quoting stale numbers from memory (**tool vs. memory discipline**).
-4. It takes at least one action via `set_reminder` where appropriate (**tool calling**).
-
----
-
-## User profile
-
-```python
-USER_PROFILE = {
-    "name": "Priya Sharma",
-    "age": 28,
-    "city": "Bangalore",
-    "monthly_income_inr": 120000,  # post-tax, credited on the 1st
-    "stated_goal": "Save ₹15 lakh in 2 years for a house down payment in Bangalore",
-}
-```
-
----
-
-## Constraints
-
-- **No agent frameworks.** No LangChain, LlamaIndex, CrewAI, etc. Write the loop yourself. We want to see your architecture.
-- **LLM calls only where judgment is needed.** If you're using an LLM to do arithmetic, parse a date, or sum a column, that's a flag.
-- **Memory must persist on disk** between Session 1 and Session 2. In-process state doesn't count.
-- **Aim for under 300 lines of code total.** Smaller is better if it works.
-- **AI assistance is encouraged.** We expect you to use Claude, Cursor, Codex, etc. The writeup will ask about it directly.
-
----
-
-## Deliverables
-
-1. **Code** — public or shared private repo.
-2. **Full transcripts** of both sessions, with tool calls and memory reads/writes visible in the logs.
-3. **A 10-minute Loom** walking through your code. Required structure:
-   - Show the memory layer and what's stored
-   - Walk through one tool-call decision in your loop
-   - Pull up one prompt and explain why it's written the way it is
-
-   One take preferred — don't over-produce it.
-
-4. **A one-page writeup** answering exactly these four questions:
-   - **Memory:** What did you store after Session 1, and what did you deliberately *not* store? Why?
-   - **Tools vs. LLM:** Name one decision in your code you gave to the LLM, and one you kept as code. Why each?
-   - **AI usage:** Which parts did you generate with AI? Give one specific example where the AI suggested something and you rejected it — what did it suggest, and why was it wrong?
-   - **One week more:** If you had another week, what one thing would you redesign, and why?
-
----
+My submission for the AI engineer assignment. The original task description is in `ASSIGNMENT.md`; this file describes what I built and how to run it. The one-page writeup answering the four required questions is in `WRITEUP.md`.
 
 ## How to run
 
+```bash
+pip install -r requirements.txt
+echo "OPENAI_API_KEY=sk-..." > .env
+
+python agent.py --session 1     # Monday, Nov 3
+python agent.py --session 2     # Thursday, Nov 6 (loads memory from session 1)
+
+pytest -q                       # unit tests for the pure functions
 ```
-your-agent/
-├── tools.py          # provided, do not modify
-├── sessions.md       # provided, do not modify
-├── agent.py          # yours
-├── memory.json       # or .db, or whatever — created at runtime
-└── ...
+
+You can also omit `--session` and edit `CURRENT_SESSION` in `tools.py` per the original assignment instructions — both work.
+
+After each run, the full transcript is written to `transcripts/session{1,2}.log` (via Python's `logging` module, teed to stdout + file) and the durable memory is written to `memory.json` via an atomic temp-file-then-rename write.
+
+## Files
+
+| File | Purpose |
+|---|---|
+| `agent.py` | The agent: planner + tool-call loop + reflection + memory merge |
+| `tools.py` | Provided tool stubs (unmodified) |
+| `sessions.md` | Provided exact user messages (unmodified) |
+| `memory.json` | Disk-persisted typed memory, created at runtime |
+| `transcripts/` | Per-session full logs with `[TOOL]`, `[PLAN]`, `[MEMORY LOAD/SAVED]`, `[REFLECTION]` markers |
+| `test_agent.py` | 21 unit tests covering `_enrich`, `_assign_ids`, `_fmt_commitment`, `planned_calls`, `_extract_reminders`, `merge_memory` |
+| `WRITEUP.md` | One-page writeup answering the four required questions |
+| `ASSIGNMENT.md` | The original assignment description |
+
+## Architecture
+
+Two LLM passes per user turn, with policy in code between them:
+
+```
+user turn
+    ↓
+plan_turn        — LLM #1: classifies {intent, should_set_reminder, reminder_proposal}
+    ↓
+inject_calls     — code: prefetches per-intent tools + executes reminder proposal,
+                   injects results as synthetic assistant + tool messages
+    ↓
+agent_turn       — LLM #2: composes response with fresh tool data + reminder in context
 ```
 
-To run Session 1, leave `CURRENT_SESSION = 1` in `tools.py`. After Session 1 finishes, change it to `2` and run Session 2. Your memory layer should persist between the two runs.
+At end of session: `reflect` extracts durable memory (typed commitments, learned facts), `merge_memory` deduplicates against existing memory and assigns stable IDs.
 
----
+### What's in the LLM vs in code
 
-## Logistics
+- **LLM**: turn-intent classification, reminder content/date drafting, final reply composition, durable-memory extraction
+- **Code**: tool execution loop, per-intent prefetch policy, reminder execution, arithmetic (`_enrich` post-processes tool output so the model never sums a column), memory dedup, ID assignment, atomic disk write
 
-**Deadline: 10 PM IST on the Sunday after you receive this assignment.**
+### Memory schema (`memory.json`)
 
-Submit by emailing **hello@goreach.finance** with the repo link, Loom link, and writeup.
+```json
+{
+  "commitments": [
+    {"id": "c_001", "description": "...", "amount_inr": int|null,
+     "due_date": "YYYY-MM-DD"|null, "made_on": "YYYY-MM-DD", "status": "active"}
+  ],
+  "learned_facts": [
+    {"id": "f_001", "fact": "...", "category": "spending_pattern|preference|context|attitude",
+     "added_on": "YYYY-MM-DD"}
+  ],
+  "reminders": [
+    {"id": "r_001", "date": "YYYY-MM-DD", "content": "...",
+     "set_on": "YYYY-MM-DD", "status": "pending"}
+  ],
+  "last_session": {"date": "...", "summary": "..."}
+}
+```
 
-Questions before you start: email us. Questions during: prefer making a reasonable assumption and noting it in the writeup.
+What's *not* stored: balances, transaction amounts, bill amounts, profile facts — anything a tool can re-derive. See `WRITEUP.md` for the reasoning.
+
+## Reliability
+
+- **Retries**: the OpenAI client is initialised with `max_retries=3, timeout=30.0`, so 429 / 5xx / connection errors are retried with the SDK's exponential backoff.
+- **Atomic memory writes**: `save_memory` writes to `memory.json.tmp` and `Path.replace()`s into place, so a crash mid-write can't leave a partial file.
+- **Reminders never trusted from prose**: `_extract_reminders` walks message history for actual `set_reminder` tool calls; the reflection LLM cannot fabricate them.
+- **Logging**: standard `logging` module, formatter prints the message body unchanged. Stream + file handler so the transcript file and stdout stay in sync.
+
+## No frameworks
+
+Per the assignment's explicit ban. The dependencies are:
+
+- `openai` — direct SDK client
+- `python-dotenv` — `.env` loading
+
+No LangChain, LlamaIndex, CrewAI, LangGraph, AutoGen, Mem0, MemGPT, vector store, or SQLite. The orchestration is four hand-written functions in `agent.py`.
+
+## A note on line count
+
+The assignment aims for under 300 lines. This implementation is ~390 because I prioritised readability over compression: type hints, module-level docstrings, atomic file writes, CLI argument parsing, named intermediate variables, no semicolons or compressed one-liners. A 270-line version of the same logic exists in git history but reads more like dense AI-output than code a senior would ship.
